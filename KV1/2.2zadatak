@@ -1,0 +1,24 @@
+CONSTANT 	BTN_PORT,  	02
+CONSTANT 	HEX3_PORT, 	04
+CONSTANT 	HEX4_PORT, 	05
+
+			ADDRESS 	000
+			LOAD    	S0, 00
+			LOAD    	S2, 00
+			LOAD    	S3, 00
+				
+START:  	LOAD    	S1, S0
+			INPUT   	S0, BTN_PORT
+			COMPARE 	S1, S0
+			JUMP    	NC,START
+			ADD     	S2, 01
+			OUTPUT  	S2, HEX3_PORT
+			JUMP    	PADA
+				
+PADA:   	LOAD    	S1, S0
+			INPUT   	S0, BTN_PORT
+			COMPARE 	S0, S1
+			JUMP    	NC,PADA
+			ADD     	S3, 01
+			OUTPUT  	S3, HEX4_PORT
+			JUMP    	START
