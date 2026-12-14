@@ -1,0 +1,27 @@
+CONSTANT SW1_PORT, 00
+CONSTANT SW2_PORT, 01
+CONSTANT HEX1_PORT, 02
+CONSTANT HEX2_PORT, 03
+
+ADDRESS 000
+START:  INPUT  s0, SW1_PORT
+        INPUT  s1, SW2_PORT
+        LOAD   s2, 00
+        LOAD   s3, 00
+        LOAD   s4, 00
+        LOAD   s5, 08
+
+PETLJA: SR0    s1
+        JUMP   NC, PRESKOCI
+        ADD    s3, s0
+        ADDCY  s2, s4
+
+PRESKOCI:
+        SL0    s0
+        SLA    s4
+        SUB    s5, 01
+        JUMP   NZ, PETLJA
+
+        OUTPUT s2, HEX1_PORT
+        OUTPUT s3, HEX2_PORT
+        JUMP   START
